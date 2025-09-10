@@ -1,0 +1,951 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import {
+	User,
+	Phone,
+	Mail,
+	GraduationCap,
+	Users,
+	BookOpen,
+	Send,
+	Gift,
+	CircleCheck,
+	School,
+	Calendar,
+	Target,
+	CircleQuestionMark,
+	CircleAlert,
+	CircleCheckBig,
+	X,
+} from "@lucide/astro";
+
+// 使用客户端 JavaScript 处理表单提交
+---
+
+<BaseLayout
+	title="厚泽公考学员情况调查表"
+	description="为更好地服务公考学员，请认真填写以下问卷，我们将据此提供个性化学习与报岗建议。"
+>
+	<div class="min-h-screen bg-base-200">
+		<!-- Hero Section -->
+		<div class="hero bg-primary text-primary-content py-8">
+			<div class="hero-content text-center max-w-4xl">
+				<div>
+					<h1 class="text-4xl md:text-5xl font-bold mb-4">
+						学生情况调查表
+					</h1>
+					<p
+						class="text-lg md:text-xl opacity-90 mb-4 max-w-2xl mx-auto"
+					>
+						为更好服务公考学员，厚泽教育依托【上岸啦智能刷题系统】整理本问卷。
+					</p>
+					<div
+						class="card bg-base-100 text-base-content shadow-lg max-w-md mx-auto"
+					>
+						<div class="card-body py-3">
+							<h3 class="card-title text-sm justify-center">
+								<Gift class="w-4 h-4 mr-1" />
+								专属福利
+							</h3>
+							<div class="text-sm space-y-1">
+								<p class="flex items-center gap-2">
+									<CircleCheck class="w-4 h-4 text-success" />
+									一次备考情况分析报告
+								</p>
+								<p class="flex items-center gap-2">
+									<CircleCheck class="w-4 h-4 text-success" />
+									3 天 VIP 刷题权限
+								</p>
+							</div>
+					</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Form Section -->
+		<div class="py-6 px-4">
+			<div class="max-w-4xl mx-auto">
+				<!-- 错误提示区域 -->
+				<div
+					id="error-alert"
+					class="alert alert-error mb-4 hidden text-white"
+				>
+					<CircleAlert class="h-6 w-6 text-white" />
+					<div>
+						<h3 class="font-bold text-white">请检查以下信息：</h3>
+						<div id="error-list" class="text-sm mt-1 text-white">
+					</div>
+					</div>
+					<button
+						type="button"
+						id="close-error"
+						class="btn btn-sm btn-circle btn-ghost text-white"
+					>
+						<X class="h-4 w-4 text-white" />
+					</button>
+					</div>
+
+				<!-- 成功提示区域 -->
+				<div
+					id="success-alert"
+					class="alert alert-success mb-4 hidden text-white"
+				>
+					<CircleCheckBig class="h-6 w-6 text-white" />
+					<span class="text-white">正在提交，请稍候...</span>
+					</div>
+
+				<form class="space-y-6">
+					<!-- 基本信息 -->
+					<div class="card bg-base-100 shadow-xl">
+						<div class="card-body">
+							<h2
+								class="card-title text-2xl mb-4 flex items-center gap-2"
+							>
+								<User class="w-6 h-6" />
+								基本信息
+							</h2>
+
+							<div
+								class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6"
+							>
+								<label
+									class="input input-bordered items-center gap-2 w-full"
+								>
+									<User class="w-5 h-5 text-primary" />
+									<span
+										class="label whitespace-normal break-words min-w-0"
+										>姓名 *</span
+									>
+									<input
+										name="name"
+										type="text"
+										required
+										placeholder="请输入您的姓名"
+										class="grow min-w-0"
+									/>
+								</label>
+
+								<label
+									class="input input-bordered items-center gap-2 w-full"
+								>
+									<Users class="w-5 h-5 text-primary" />
+									<span
+										class="label whitespace-normal break-words min-w-0"
+										>民族</span
+									>
+									<input
+										name="ethnicity"
+										type="text"
+										placeholder="请输入民族"
+										class="grow min-w-0"
+									/>
+								</label>
+
+								<label
+									class="input input-bordered items-center gap-2 w-full"
+								>
+									<Phone class="w-5 h-5 text-primary" />
+									<span
+										class="label whitespace-normal break-words w-20 flex-shrink-0"
+										>联系方式 *</span
+									>
+									<input
+										name="phone"
+										type="tel"
+										required
+										placeholder="请输入联系方式"
+										class="grow min-w-0"
+									/>
+								</label>
+
+								<label
+									class="input input-bordered items-center gap-2 w-full"
+								>
+									<Mail class="w-5 h-5 text-primary" />
+									<span
+										class="label whitespace-normal break-words min-w-0"
+										>微信</span
+									>
+									<input
+										name="wechat"
+										type="text"
+										placeholder="请输入微信号"
+										class="grow min-w-0"
+									/>
+								</label>
+
+								<label
+									class="input input-bordered items-center gap-2 w-full"
+								>
+									<School class="w-5 h-5 text-primary" />
+									<span
+										class="label whitespace-normal break-words min-w-0"
+										>院校</span
+									>
+									<input
+										name="university"
+										type="text"
+										placeholder="请输入院校名称"
+										class="grow min-w-0"
+									/>
+								</label>
+
+								<label
+									class="input input-bordered items-center gap-2 w-full"
+								>
+									<BookOpen class="w-5 h-5 text-primary" />
+									<span
+										class="label whitespace-normal break-words min-w-0"
+										>专业</span
+									>
+									<input
+										name="major"
+										type="text"
+										placeholder="请输入专业名称"
+										class="grow min-w-0"
+									/>
+								</label>
+
+								<label
+									class="select select-bordered items-center gap-2 w-full"
+								>
+									<GraduationCap
+										class="w-5 h-5 text-primary"
+									/>
+									<span
+										class="label whitespace-normal break-words w-12 flex-shrink-0"
+										>学历</span
+									>
+									<select name="education">
+							<option value="">请选择</option>
+										<option value="专科">专科</option>
+										<option value="本科">本科</option>
+										<option value="硕士">硕士</option>
+										<option value="博士">博士</option>
+						</select>
+								</label>
+
+								<label
+									class="select select-bordered items-center gap-2 w-full"
+								>
+									<Calendar class="w-5 h-5 text-primary" />
+									<span
+										class="label whitespace-normal break-words w-20 flex-shrink-0"
+										>年级/阶段</span
+									>
+									<select name="grade">
+							<option value="">请选择</option>
+										<option value="大一">大一</option>
+										<option value="大二">大二</option>
+										<option value="大三">大三</option>
+										<option value="大四">大四</option>
+										<option value="已毕业">已毕业</option>
+						</select>
+								</label>
+							</div>
+
+							<!-- 状态选择 -->
+							<div class="divider">个人状态</div>
+							<div
+								class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+							>
+								<div class="form-control">
+									<label class="label">
+										<span class="label-text font-medium"
+											>是否为退役大学生士兵 *</span
+										>
+									</label>
+									<div class="flex gap-4">
+										<label class="label cursor-pointer">
+											<input
+												type="radio"
+												name="isVeteran"
+												value="yes"
+												class="radio radio-primary radio-sm"
+											/>
+											<span class="label-text ml-2"
+												>是</span
+											>
+										</label>
+										<label class="label cursor-pointer">
+											<input
+												type="radio"
+												name="isVeteran"
+												value="no"
+												class="radio radio-primary radio-sm"
+											/>
+											<span class="label-text ml-2"
+												>否</span
+											>
+										</label>
+									</div>
+								</div>
+
+								<div class="form-control">
+									<label class="label">
+										<span class="label-text font-medium"
+											>是否党员 *</span
+										>
+									</label>
+									<div class="flex gap-4">
+										<label class="label cursor-pointer">
+											<input
+												type="radio"
+												name="isPartyMember"
+												value="yes"
+												class="radio radio-primary radio-sm"
+											/>
+											<span class="label-text ml-2"
+												>是</span
+											>
+										</label>
+										<label class="label cursor-pointer">
+											<input
+												type="radio"
+												name="isPartyMember"
+												value="no"
+												class="radio radio-primary radio-sm"
+											/>
+											<span class="label-text ml-2"
+												>否</span
+											>
+										</label>
+									</div>
+								</div>
+
+								<div class="form-control">
+									<label class="label">
+										<span class="label-text font-medium"
+											>是否选调生 *</span
+										>
+									</label>
+									<div class="flex gap-4">
+										<label class="label cursor-pointer">
+											<input
+												type="radio"
+												name="isSelectedGraduate"
+												value="yes"
+												class="radio radio-primary radio-sm"
+											/>
+											<span class="label-text ml-2"
+												>是</span
+											>
+										</label>
+										<label class="label cursor-pointer">
+											<input
+												type="radio"
+												name="isSelectedGraduate"
+												value="no"
+												class="radio radio-primary radio-sm"
+											/>
+											<span class="label-text ml-2"
+												>否</span
+											>
+										</label>
+									</div>
+								</div>
+
+								<div class="form-control">
+									<label class="label">
+										<span class="label-text font-medium"
+											>是否为应届毕业生 *</span
+										>
+									</label>
+									<div class="flex gap-4">
+										<label class="label cursor-pointer">
+											<input
+												type="radio"
+												name="isFreshGraduate"
+												value="yes"
+												class="radio radio-primary radio-sm"
+											/>
+											<span class="label-text ml-2"
+												>是</span
+											>
+										</label>
+										<label class="label cursor-pointer">
+											<input
+												type="radio"
+												name="isFreshGraduate"
+												value="no"
+												class="radio radio-primary radio-sm"
+											/>
+											<span class="label-text ml-2"
+												>否</span
+											>
+										</label>
+					</div>
+				</div>
+
+								<div class="form-control">
+									<label class="label">
+										<span class="label-text font-medium"
+											>当前状态 *</span
+										>
+									</label>
+									<div class="flex flex-wrap gap-2">
+										<label class="label cursor-pointer">
+											<input
+												type="checkbox"
+												name="currentStatus"
+												value="考公"
+												class="checkbox checkbox-primary checkbox-sm"
+											/>
+											<span class="label-text ml-2"
+												>考公</span
+											>
+										</label>
+										<label class="label cursor-pointer">
+											<input
+												type="checkbox"
+												name="currentStatus"
+												value="考编"
+												class="checkbox checkbox-primary checkbox-sm"
+											/>
+											<span class="label-text ml-2"
+												>考编</span
+											>
+										</label>
+										<label class="label cursor-pointer">
+											<input
+												type="checkbox"
+												name="currentStatus"
+												value="考研"
+												class="checkbox checkbox-primary checkbox-sm"
+											/>
+											<span class="label-text ml-2"
+												>考研</span
+											>
+										</label>
+										<label class="label cursor-pointer">
+											<input
+												type="checkbox"
+												name="currentStatus"
+												value="就业"
+												class="checkbox checkbox-primary checkbox-sm"
+											/>
+											<span class="label-text ml-2"
+												>就业</span
+											>
+										</label>
+										<label class="label cursor-pointer">
+											<input
+												type="checkbox"
+												name="currentStatus"
+												value="未确定"
+												class="checkbox checkbox-primary checkbox-sm"
+											/>
+											<span class="label-text ml-2"
+												>未确定</span
+											>
+										</label>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- 课程兴趣 -->
+					<div class="card bg-base-100 shadow-xl">
+						<div class="card-body">
+							<h2
+								class="card-title text-2xl mb-4 flex items-center gap-2"
+							>
+								<BookOpen class="w-6 h-6" />
+								课程兴趣选择
+							</h2>
+							<p
+								class="text-base-content/70 mb-4 whitespace-normal break-words"
+							>
+								您对以下哪类课程比较感兴趣？（可多选）*
+							</p>
+
+							<div
+								class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
+							>
+								<label
+									class="label cursor-pointer justify-start gap-3 p-4 rounded-lg border border-base-300 hover:border-secondary hover:bg-secondary/5 transition-all"
+								>
+									<input
+										type="checkbox"
+										name="courseInterests"
+										value="国考课程"
+										class="checkbox checkbox-secondary checkbox-sm"
+									/>
+									<span class="label-text font-medium"
+										>A、国考课程</span
+									>
+								</label>
+								<label
+									class="label cursor-pointer justify-start gap-3 p-4 rounded-lg border border-base-300 hover:border-secondary hover:bg-secondary/5 transition-all"
+								>
+									<input
+										type="checkbox"
+										name="courseInterests"
+										value="省考课程"
+										class="checkbox checkbox-secondary checkbox-sm"
+									/>
+									<span class="label-text font-medium"
+										>B、省考课程</span
+									>
+								</label>
+								<label
+									class="label cursor-pointer justify-start gap-3 p-4 rounded-lg border border-base-300 hover:border-secondary hover:bg-secondary/5 transition-all"
+								>
+									<input
+										type="checkbox"
+										name="courseInterests"
+										value="联考课程"
+										class="checkbox checkbox-secondary checkbox-sm"
+									/>
+									<span class="label-text font-medium"
+										>C、联考课程</span
+									>
+								</label>
+								<label
+									class="label cursor-pointer justify-start gap-3 p-4 rounded-lg border border-base-300 hover:border-secondary hover:bg-secondary/5 transition-all"
+								>
+									<input
+										type="checkbox"
+										name="courseInterests"
+										value="事业单位课程"
+										class="checkbox checkbox-secondary checkbox-sm"
+									/>
+									<span class="label-text font-medium"
+										>D、事业单位课程</span
+									>
+								</label>
+								<label
+									class="label cursor-pointer justify-start gap-3 p-4 rounded-lg border border-base-300 hover:border-secondary hover:bg-secondary/5 transition-all"
+								>
+									<input
+										type="checkbox"
+										name="courseInterests"
+										value="公安招警"
+										class="checkbox checkbox-secondary checkbox-sm"
+									/>
+									<span class="label-text font-medium"
+										>E、公安招警</span
+									>
+								</label>
+								<label
+									class="label cursor-pointer justify-start gap-3 p-4 rounded-lg border border-base-300 hover:border-secondary hover:bg-secondary/5 transition-all"
+								>
+									<input
+										type="checkbox"
+										name="courseInterests"
+										value="三支一扶"
+										class="checkbox checkbox-secondary checkbox-sm"
+									/>
+									<span class="label-text font-medium"
+										>F、三支一扶</span
+									>
+								</label>
+								<label
+									class="label cursor-pointer justify-start gap-3 p-4 rounded-lg border border-base-300 hover:border-secondary hover:bg-secondary/5 transition-all"
+								>
+									<input
+										type="checkbox"
+										name="courseInterests"
+										value="到村任职"
+										class="checkbox checkbox-secondary checkbox-sm"
+									/>
+									<span class="label-text font-medium"
+										>G、到村任职</span
+									>
+								</label>
+								<label
+									class="label cursor-pointer justify-start gap-3 p-4 rounded-lg border border-base-300 hover:border-secondary hover:bg-secondary/5 transition-all"
+								>
+									<input
+										type="checkbox"
+										name="courseInterests"
+										value="银行招聘"
+										class="checkbox checkbox-secondary checkbox-sm"
+									/>
+									<span class="label-text font-medium"
+										>H、银行招聘</span
+									>
+								</label>
+								<label
+									class="label cursor-pointer justify-start gap-3 p-4 rounded-lg border border-base-300 hover:border-secondary hover:bg-secondary/5 transition-all"
+								>
+									<input
+										type="checkbox"
+										name="courseInterests"
+										value="国企招聘"
+										class="checkbox checkbox-secondary checkbox-sm"
+									/>
+									<span class="label-text font-medium"
+										>I、国企招聘</span
+									>
+								</label>
+								<label
+									class="label cursor-pointer justify-start gap-3 p-4 rounded-lg border border-base-300 hover:border-secondary hover:bg-secondary/5 transition-all lg:col-span-3"
+								>
+									<input
+										type="checkbox"
+										name="courseInterests"
+										value="其他"
+										class="checkbox checkbox-secondary checkbox-sm"
+									/>
+									<span class="label-text font-medium"
+										>J、其他课程</span
+									>
+									<input
+										type="text"
+										name="courseInterestOther"
+										placeholder="请填写其他课程类型"
+										class="input input-bordered grow min-w-0 ml-2"
+									/>
+								</label>
+							</div>
+						</div>
+					</div>
+
+					<!-- 择业思考 -->
+					<div class="card bg-base-100 shadow-xl">
+						<div class="card-body">
+							<h2
+								class="card-title text-2xl mb-4 flex items-center gap-2"
+							>
+								<Target class="w-6 h-6" />
+								择业中的几个思考
+							</h2>
+
+							<div class="space-y-6">
+								<div class="form-control">
+									<label class="label items-start block">
+										<span
+											class="label-text font-medium whitespace-normal break-words min-w-0"
+											>1、您是否有明确的职业规划？</span
+										>
+									</label>
+									<textarea
+										name="careerPlanning"
+										rows="3"
+										class="textarea textarea-bordered w-full mt-2"
+										placeholder="请简要描述您的职业规划..."
+									></textarea>
+								</div>
+
+								<div class="form-control">
+									<label class="label items-start block">
+										<span
+											class="label-text font-medium whitespace-normal break-words min-w-0"
+											>2、您知道公务员对于高校应届生的各种优待政策吗？</span
+										>
+									</label>
+									<textarea
+										name="preferentialPolicies"
+										rows="3"
+										class="textarea textarea-bordered w-full mt-2"
+										placeholder="请简要说明..."></textarea>
+						</div>
+					</div>
+				</div>
+					</div>
+
+					<!-- 考试基础问题 -->
+					<div class="card bg-base-100 shadow-xl">
+						<div class="card-body">
+							<h2
+								class="card-title text-2xl mb-4 flex items-center gap-2"
+							>
+								<CircleQuestionMark class="w-6 h-6" />
+								公务员考试的基本问题
+							</h2>
+
+							<div class="space-y-6">
+								<div class="form-control">
+									<label class="label items-start block">
+										<span
+											class="label-text font-medium whitespace-normal break-words min-w-0"
+											>1、您是否了解国家公务员考试、省级公务员考试、事业单位考试每年的举办时间？</span
+										>
+									</label>
+									<textarea
+										name="examTiming"
+										rows="3"
+										class="textarea textarea-bordered w-full mt-2"
+										placeholder="请简要说明..."></textarea>
+				</div>
+
+								<div class="form-control">
+									<label class="label items-start block">
+										<span
+											class="label-text font-medium whitespace-normal break-words min-w-0"
+											>2、您是否知道党员、退伍军人、选调生在公务员考试中的特殊优势？</span
+										>
+									</label>
+									<textarea
+										name="specialAdvantages"
+										rows="3"
+										class="textarea textarea-bordered w-full mt-2"
+										placeholder="请简要说明..."></textarea>
+						</div>
+
+								<div class="form-control">
+									<label class="label items-start block">
+										<span
+											class="label-text font-medium whitespace-normal break-words min-w-0"
+											>3、您是否在备考过程中遇到一些问题，自己难于解决？</span
+										>
+									</label>
+									<textarea
+										name="studyDifficulties"
+										rows="3"
+										class="textarea textarea-bordered w-full mt-2"
+										placeholder="比如盲目刷题，但是成绩提升不明显，又或者整理错题太费劲，不太会复盘等等"
+									></textarea>
+						</div>
+						</div>
+						</div>
+						</div>
+
+					<!-- 代理意愿 -->
+					<div class="card bg-base-100 shadow-xl">
+						<div class="card-body">
+							<h2
+								class="card-title text-2xl mb-4 flex items-center gap-2"
+							>
+								<CircleQuestionMark class="w-6 h-6" />
+								代理意愿
+							</h2>
+
+							<div class="form-control">
+								<label class="label items-start block">
+									<span
+										class="label-text font-medium whitespace-normal break-words min-w-0"
+										>是否愿意成为我们的代理？</span
+									>
+								</label>
+								<div class="flex gap-6 mt-2">
+									<label class="label cursor-pointer">
+										<input
+											type="radio"
+											name="agentWillingness"
+											value="yes"
+											class="radio radio-primary radio-sm"
+										/>
+										<span class="label-text ml-2">愿意</span
+										>
+									</label>
+									<label class="label cursor-pointer">
+										<input
+											type="radio"
+											name="agentWillingness"
+											value="no"
+											class="radio radio-primary radio-sm"
+										/>
+										<span class="label-text ml-2"
+											>不愿意</span
+										>
+									</label>
+									<label class="label cursor-pointer">
+										<input
+											type="radio"
+											name="agentWillingness"
+											value="consider"
+											class="radio radio-primary radio-sm"
+										/>
+										<span class="label-text ml-2"
+											>考虑中</span
+										>
+									</label>
+						</div>
+						</div>
+						</div>
+						</div>
+
+					<!-- 提交按钮 -->
+					<div
+						class="card bg-gradient-to-r from-primary to-secondary text-primary-content shadow-xl"
+					>
+						<div class="card-body text-center">
+							<p class="mb-6 opacity-90">
+								感谢您的耐心填写，我们将为您提供专业的学习建议
+							</p>
+							<button
+								type="submit"
+								class="btn btn-lg btn-accent text-white"
+							>
+								<Send class="w-5 h-5 mr-2" />
+								提交问卷
+							</button>
+						</div>
+					</div>
+				</form>
+
+				<!-- JavaScript 处理表单提交 -->
+				<script>
+					// 获取提示元素
+					const errorAlert = document.getElementById("error-alert");
+					const successAlert =
+						document.getElementById("success-alert");
+					const errorList = document.getElementById("error-list");
+					const closeErrorBtn =
+						document.getElementById("close-error");
+
+					// 显示错误提示
+					function showError(messages: string[]) {
+						hideAllAlerts();
+						if (errorList) {
+							errorList.innerHTML = messages
+								.map((msg: string) => `<div>• ${msg}</div>`)
+								.join("");
+						}
+						if (errorAlert) {
+							errorAlert.classList.remove("hidden");
+							// 滚动到错误提示位置
+							errorAlert.scrollIntoView({
+								behavior: "smooth",
+								block: "center",
+							});
+						}
+					}
+
+					// 显示成功提示
+					function showSuccess(message = "正在提交，请稍候...") {
+						hideAllAlerts();
+						if (successAlert) {
+							const span = successAlert.querySelector("span");
+							if (span) span.textContent = message;
+							successAlert.classList.remove("hidden");
+							// 滚动到成功提示位置
+							successAlert.scrollIntoView({
+								behavior: "smooth",
+								block: "center",
+							});
+						}
+					}
+
+					// 隐藏所有提示
+					function hideAllAlerts() {
+						if (errorAlert) errorAlert.classList.add("hidden");
+						if (successAlert) successAlert.classList.add("hidden");
+					}
+
+					// 关闭错误提示
+					closeErrorBtn?.addEventListener("click", hideAllAlerts);
+
+					const form = document.querySelector("form");
+					form?.addEventListener("submit", async (event) => {
+						event.preventDefault(); // 阻止默认表单提交
+
+						// 显示提交中状态
+						showSuccess("正在提交，请稍候...");
+
+						const formData = new FormData(form);
+						console.log(
+							"提交表单数据...",
+							Object.fromEntries(formData.entries()),
+						);
+
+						try {
+							const sv = (k: string): string => {
+								const v = formData.get(k);
+								return typeof v === "string" ? v.trim() : "";
+							};
+							const arr = (k: string): string[] =>
+								formData
+									.getAll(k)
+									.map((v) =>
+										typeof v === "string" ? v : "",
+									)
+									.filter(Boolean) as string[];
+							// 单选项原始值（为空表示未选择）
+							const rv_isVeteran = sv("isVeteran");
+							const rv_isPartyMember = sv("isPartyMember");
+							const rv_isSelectedGraduate = sv(
+								"isSelectedGraduate",
+							);
+							const rv_isFreshGraduate =
+								sv("isFreshGraduate");
+							const payload = {
+								name: sv("name"),
+								phone: sv("phone"),
+								wechat: sv("wechat") || undefined,
+								ethnicity: sv("ethnicity") || undefined,
+								education: sv("education") || undefined,
+								grade: sv("grade") || undefined,
+								university: sv("university") || undefined,
+								major: sv("major") || undefined,
+								courseInterests: arr("courseInterests"),
+								courseInterestOther:
+									sv("courseInterestOther") || undefined,
+								currentStatus: arr("currentStatus"),
+								isVeteran: rv_isVeteran === "yes",
+								isPartyMember: rv_isPartyMember === "yes",
+								isSelectedGraduate:
+									rv_isSelectedGraduate === "yes",
+								isFreshGraduate: rv_isFreshGraduate === "yes",
+								agentWillingness:
+									sv("agentWillingness") || undefined,
+								careerPlanning:
+									sv("careerPlanning") || undefined,
+								preferentialPolicies:
+									sv("preferentialPolicies") || undefined,
+								examTiming: sv("examTiming") || undefined,
+								specialAdvantages:
+									sv("specialAdvantages") || undefined,
+								studyDifficulties:
+									sv("studyDifficulties") || undefined,
+							};
+
+							const missing = [];
+							if (!payload.name) missing.push("请输入姓名");
+							if (!/^1[3-9]\d{9}$/.test(payload.phone || ""))
+								missing.push("请输入有效的11位手机号");
+							if (!rv_isVeteran)
+								missing.push("请选择是否为退役大学生士兵");
+							if (!rv_isPartyMember)
+								missing.push("请选择是否党员");
+							if (!rv_isSelectedGraduate)
+								missing.push("请选择是否选调生");
+							if (!rv_isFreshGraduate)
+								missing.push("请选择是否为应届毕业生");
+							if (!payload.courseInterests?.length)
+								missing.push("请至少选择一个感兴趣的课程");
+							if (!payload.currentStatus?.length)
+								missing.push("请至少选择一个当前状态");
+							if (missing.length) {
+								showError(missing);
+								return;
+							}
+
+							const res = await fetch(
+								"http://localhost:8001/api/enrollment/leads",
+								{
+									method: "POST",
+									headers: {
+										"Content-Type": "application/json",
+									},
+									body: JSON.stringify(payload),
+								},
+							);
+
+							if (!res.ok) {
+								const text = await res.text();
+								showError([text || "提交失败，请稍后再试"]);
+								return;
+							}
+
+							console.log("提交成功");
+							// 显示成功消息
+							showSuccess("提交成功！正在跳转...");
+							// 延迟跳转，让用户看到成功提示
+							setTimeout(() => {
+								window.location.href = "/thank-you";
+							}, 1500);
+						} catch (err) {
+							console.error("提交过程中发生错误:", err);
+							showError(["网络连接异常，请检查网络后重试"]);
+						}
+					});
+				</script>
+			</div>
+		</div>
+	</div>
+</BaseLayout>

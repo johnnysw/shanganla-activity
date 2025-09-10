@@ -1,0 +1,90 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="提交成功" description="感谢您的填写">
+	<div class="min-h-screen bg-gradient-to-br from-primary/10 via-base-200 to-secondary/10 flex items-center justify-center p-6 relative overflow-hidden">
+		<!-- 装饰性背景元素 -->
+		<div class="absolute top-10 left-10 w-20 h-20 bg-primary/20 rounded-full blur-xl animate-pulse"></div>
+		<div class="absolute top-32 right-16 w-16 h-16 bg-secondary/20 rounded-full blur-lg animate-pulse delay-300"></div>
+		<div class="absolute bottom-20 left-1/4 w-12 h-12 bg-accent/20 rounded-full blur-md animate-pulse delay-700"></div>
+		<div class="absolute bottom-32 right-1/3 w-8 h-8 bg-info/30 rounded-full blur-sm animate-pulse delay-1000"></div>
+		
+		<!-- 主要内容卡片 -->
+		<div class="card bg-base-100 shadow-2xl max-w-md w-full relative z-10 animate-fade-in">
+			<div class="card-body items-center text-center p-8">
+				<!-- 成功图标 -->
+				<div class="mb-6 relative">
+					<div class="w-20 h-20 bg-success/20 rounded-full flex items-center justify-center mb-4 animate-scale-in">
+						<svg class="w-10 h-10 text-success animate-check-mark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+						</svg>
+					</div>
+					<!-- 装饰性圆环 -->
+					<div class="absolute inset-0 w-20 h-20 border-2 border-success/30 rounded-full animate-ping"></div>
+				</div>
+				
+				<h2 class="card-title text-2xl mb-3 text-primary animate-fade-in-up">
+					🎉 提交成功！
+				</h2>
+				<p class="text-base-content/70 text-lg leading-relaxed animate-fade-in-up delay-200">
+					我们已收到您的问卷，<br>
+					<span class="text-primary font-medium">将尽快与您联系</span>
+				</p>
+				
+				<!-- 装饰性分割线 -->
+				<div class="w-16 h-1 bg-gradient-to-r from-primary to-secondary rounded-full mt-4 animate-fade-in-up delay-400"></div>
+			</div>
+		</div>
+	</div>
+	
+	<style>
+		@keyframes fade-in {
+			from { opacity: 0; transform: translateY(20px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+		
+		@keyframes fade-in-up {
+			from { opacity: 0; transform: translateY(30px); }
+			to { opacity: 1; transform: translateY(0); }
+		}
+		
+		@keyframes scale-in {
+			from { opacity: 0; transform: scale(0.5); }
+			to { opacity: 1; transform: scale(1); }
+		}
+		
+		@keyframes check-mark {
+			0% { stroke-dasharray: 0 100; }
+			100% { stroke-dasharray: 100 0; }
+		}
+		
+		.animate-fade-in {
+			animation: fade-in 0.8s ease-out forwards;
+		}
+		
+		.animate-fade-in-up {
+			animation: fade-in-up 0.6s ease-out forwards;
+			opacity: 0;
+		}
+		
+		.animate-fade-in-up.delay-200 {
+			animation-delay: 0.2s;
+		}
+		
+		.animate-fade-in-up.delay-400 {
+			animation-delay: 0.4s;
+		}
+		
+		.animate-scale-in {
+			animation: scale-in 0.6s ease-out forwards;
+		}
+		
+		.animate-check-mark {
+			stroke-dasharray: 100;
+			animation: check-mark 0.8s ease-out 0.3s forwards;
+		}
+	</style>
+</BaseLayout>
+
+

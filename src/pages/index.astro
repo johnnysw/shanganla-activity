@@ -1,0 +1,16 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="首页" description="简洁快速的表单收集页面">
+	<section class="mx-auto max-w-screen-md px-4 py-16">
+		<div class="text-center">
+			<h1 class="text-3xl font-bold sm:text-4xl">公司活动报名</h1>
+			<p class="mt-4 text-gray-600">填写表单即可快速提交信息。</p>
+			<div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+				<a href="/contact" class="inline-flex items-center rounded-md bg-gray-900 px-6 py-3 text-white hover:bg-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2">前往表单</a>
+				<a href="/survey" class="inline-flex items-center rounded-md bg-white px-6 py-3 text-gray-900 ring-1 ring-gray-300 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2">前往问卷</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
